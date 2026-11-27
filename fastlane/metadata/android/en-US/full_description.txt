@@ -1,0 +1,9 @@
+RetroCam transforms modern smartphone photos and videos into authentic 2010-2012 iPhone 4, iPhone 4S, and iPhone 5 media with classic Instagram filters.
+
+Features:
+- Real-time OpenGL ES 3.0 GPU shader pipeline (< 1ms filter switching, live 60fps video preview)
+- Authentic iPhone 4 (5MP), iPhone 4S (8MP), and iPhone 5 (8MP) sensor, optics, chromatic aberration, highlight bloom, and grain profiles
+- 13 curated classic Instagram filters (Rio de Janeiro, Paris, Tokyo, Oslo, 1977, Valencia, X-Pro II, Nashville, Earlybird, Clarendon, Lo-Fi, Inkwell)
+- Hardware-accelerated MediaCodec video export (H.264/AAC) and full-resolution photo export with optional Apple iPhone EXIF tags
+- Share Target (Share directly from Gallery/Photos into RetroCam) and batch queue export
+- 100% offline, zero tracking, zero ads, open-source GPL-3.0

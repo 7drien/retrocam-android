@@ -1,0 +1,1 @@
+Initial release: iPhone 4 / 4S / 5 photo & video studio with 13 classic Instagram 3D LUTs, live OpenGL ES 3.0 preview, hardware MediaCodec export, and Share Target support.

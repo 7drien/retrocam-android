@@ -1,0 +1,24 @@
+Categories:
+  - Multimedia
+  - Graphics
+License: GPL-3.0-only
+SourceCode: https://github.com/7drien/retrocam-android
+IssueTracker: https://github.com/7drien/retrocam-android/issues
+
+AutoName: RetroCam
+
+RepoType: git
+Repo: https://github.com/7drien/retrocam-android.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
