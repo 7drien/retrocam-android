@@ -177,9 +177,9 @@ object MediaExporter {
             }
             outBmp.recycle()
 
-            if (settings.writeIphoneExif) {
+            if (settings.writeRetroExif) {
                 ExifInterface(tempFile).apply {
-                    setAttribute(ExifInterface.TAG_MAKE, "Apple")
+                    setAttribute(ExifInterface.TAG_MAKE, "RetroCam")
                     setAttribute(ExifInterface.TAG_MODEL, settings.camera.exifModel)
                     setAttribute(ExifInterface.TAG_SOFTWARE, "RetroCam 1.0")
                     saveAttributes()

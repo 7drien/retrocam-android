@@ -19,11 +19,11 @@ enum class CameraEra(
     val defaultBloom: Float,
     val defaultVignette: Float,
 ) {
-    IPHONE_4(
-        key = "iphone_4",
-        displayName = "iPhone 4 (5MP · 2010)",
-        exifModel = "iPhone 4",
-        description = "5MP OmniVision: warm-greenish tint, softer optics, corner CA & strong shadow noise.",
+    RETRO_2010(
+        key = "retro_2010",
+        displayName = "2010 Classic (5MP)",
+        exifModel = "RetroCam 2010 5MP",
+        description = "2010 5MP sensor feel: warm-greenish tint, softer optics, corner CA & shadow noise.",
         maxPhotoLongSide = 2592,
         videoShortSide = 720,
         contrast = 1.05f,
@@ -38,11 +38,11 @@ enum class CameraEra(
         defaultBloom = 24f,
         defaultVignette = 22f,
     ),
-    IPHONE_4S(
-        key = "iphone_4s",
-        displayName = "iPhone 4S (8MP · 2011)",
-        exifModel = "iPhone 4S",
-        description = "8MP Sony IMX145: warm golden tones, early Apple ISP edge halo, soft bloom.",
+    RETRO_2011(
+        key = "retro_2011",
+        displayName = "2011 Warm (8MP)",
+        exifModel = "RetroCam 2011 8MP",
+        description = "2011 8MP sensor feel: warm golden tones, subtle edge micro-sharpen, soft bloom.",
         maxPhotoLongSide = 3264,
         videoShortSide = 1080,
         contrast = 1.07f,
@@ -57,11 +57,11 @@ enum class CameraEra(
         defaultBloom = 20f,
         defaultVignette = 16f,
     ),
-    IPHONE_5(
-        key = "iphone_5",
-        displayName = "iPhone 5 (8MP · 2012)",
-        exifModel = "iPhone 5",
-        description = "2012 sapphire lens: crisp neutral-punchy contrast, subtle purple highlight flare.",
+    RETRO_2012(
+        key = "retro_2012",
+        displayName = "2012 Crisp (8MP)",
+        exifModel = "RetroCam 2012 8MP",
+        description = "2012 8MP sensor feel: crisp neutral-punchy contrast, subtle purple highlight flare.",
         maxPhotoLongSide = 3264,
         videoShortSide = 1080,
         contrast = 1.09f,
@@ -85,29 +85,29 @@ enum class InstagramFilter(
     val hasLut: Boolean = true,
     val recommendedVignette: Float = 0f,
 ) {
-    NONE("none", "None", "Pure iPhone 4 / 4S / 5 sensor & lens look.", false, 0f),
-    RIO_DE_JANEIRO("rio_de_janeiro", "Rio de Janeiro", "Rosy-magenta-pink wash, violet-lifted shadows, vibrant glow.", true, 12f),
-    PARIS("paris", "Paris", "Soft dreamy pastel glow, lifted shadows, smooth skin tones.", true, 12f),
-    TOKYO("tokyo", "Tokyo", "Crisp high-contrast B&W with punchy blacks.", true, 18f),
-    OSLO("oslo", "Oslo", "Cool Nordic blue-slate tint, clean highlights.", true, 12f),
-    F_1977("1977", "1977", "Rosy #f36a71 screen wash, boosted contrast & brightness.", true, 15f),
-    VALENCIA("valencia", "Valencia", "Warm faded look with #3a0339 exclusion & subtle sepia.", true, 16f),
-    XPRO2("xpro2", "X-Pro II", "Cross-processed color-burn, golden highlights, cool shadows.", true, 48f),
-    NASHVILLE("nashville", "Nashville", "Indigo-lifted shadows & creamy peach highlights.", true, 15f),
-    EARLYBIRD("earlybird", "Earlybird", "Warm beige overlay, sepia cast & dark vignette.", true, 46f),
-    CLARENDON("clarendon", "Clarendon", "Punchy contrast & saturation with cool cyan overlay.", true, 15f),
-    LOFI("lofi", "Lo-Fi", "Rich saturation, deep S-curve contrast & strong shadows.", true, 35f),
-    INKWELL("inkwell", "Inkwell", "Sepia-toned silver-halide monochrome.", true, 20f),
+    NONE("none", "Natural", "Pure 2010–2012 sensor & lens look.", false, 0f),
+    RIO_DE_JANEIRO("rio_de_janeiro", "Rio Rose", "Rosy-magenta-pink wash, violet-lifted shadows, vibrant glow.", true, 12f),
+    PARIS("paris", "Parisian Pastel", "Soft dreamy pastel glow, lifted shadows, smooth skin tones.", true, 12f),
+    TOKYO("tokyo", "Tokyo Mono", "Crisp high-contrast B&W with punchy blacks.", true, 18f),
+    OSLO("oslo", "Nordic Slate", "Cool blue-slate tint, clean highlights.", true, 12f),
+    F_1977("1977", "Analog '77", "Rosy screen wash, boosted contrast & vintage warmth.", true, 15f),
+    VALENCIA("valencia", "Golden Fade", "Warm faded afternoon look with subtle sepia.", true, 16f),
+    XPRO2("xpro2", "Cross-Process", "Cross-processed contrast, golden highlights, cool shadows.", true, 48f),
+    NASHVILLE("nashville", "Creamy Peach", "Indigo-lifted shadows & creamy peach highlights.", true, 15f),
+    EARLYBIRD("earlybird", "Morning Sepia", "Warm beige overlay, sepia cast & dark vignette.", true, 46f),
+    CLARENDON("clarendon", "Cyan Punch", "Punchy contrast & saturation with cool cyan highlights.", true, 15f),
+    LOFI("lofi", "Rich Contrast", "Rich saturation, deep S-curve contrast & strong shadows.", true, 35f),
+    INKWELL("inkwell", "Silver Halide", "Sepia-toned silver-halide monochrome.", true, 20f),
 }
 
 enum class AspectMode(val key: String, val displayName: String) {
-    RATIO_4_3("4_3", "4:3 iPhone"),
+    RATIO_4_3("4_3", "4:3 Classic"),
     SQUARE("square", "1:1 Square"),
     ORIGINAL("original", "Original"),
 }
 
 data class RetroSettings(
-    val camera: CameraEra = CameraEra.IPHONE_4S,
+    val camera: CameraEra = CameraEra.RETRO_2011,
     val filter: InstagramFilter = InstagramFilter.NONE,
     val filterIntensity: Float = 100f,
     val aspectMode: AspectMode = AspectMode.RATIO_4_3,
@@ -116,7 +116,6 @@ data class RetroSettings(
     val bloomAmount: Float = 20f,
     val jpegQuality: Int = 88,
     val whiteBorder: Boolean = false,
-    val writeIphoneExif: Boolean = true,
-    val iphoneMicAudio: Boolean = false,
-    val splitPosition: Float = 0.0f, // 0 = full After, 1 = full Before, 0.5 = 50/50 wipe
+    val writeRetroExif: Boolean = true,
+    val splitPosition: Float = 0.0f,
 )

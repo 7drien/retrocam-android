@@ -31,7 +31,7 @@ class RetroPresetsTest {
     @Test
     fun defaultSettingsValid() {
         val s = RetroSettings()
-        assertEquals(CameraEra.IPHONE_4S, s.camera)
+        assertEquals(CameraEra.RETRO_2011, s.camera)
         assertEquals(InstagramFilter.NONE, s.filter)
         assertEquals(100f, s.filterIntensity, 0.01f)
     }

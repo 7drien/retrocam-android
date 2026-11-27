@@ -361,7 +361,7 @@ fun RetroCamScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(56.dp), tint = Color(0xFF64748B))
                         Text("Pick or Share a Photo or Video", fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-                        Text("iPhone 4 · 4S · 5 & Classic Instagram Filters", fontSize = 13.sp, color = Color(0xFF64748B))
+                        Text("2010–2012 Retro Sensors & Classic Film Filters", fontSize = 13.sp, color = Color(0xFF64748B))
                         Button(onClick = {
                             mediaPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
                         }) {
@@ -463,7 +463,7 @@ fun RetroCamScreen(
                 Column(modifier = Modifier.padding(bottom = 10.dp)) {
                     TabRow(selectedTabIndex = selectedTab) {
                         Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Filters") })
-                        Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("iPhone") })
+                        Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Sensor") })
                         Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Optics") })
                     }
 
@@ -547,11 +547,11 @@ fun RetroCamScreen(
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Checkbox(checked = settings.whiteBorder, onCheckedChange = { settings = settings.copy(whiteBorder = it) })
-                                    Text("White Polaroid Border", fontSize = 13.sp)
+                                    Text("White Classic Border", fontSize = 13.sp)
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Checkbox(checked = settings.writeIphoneExif, onCheckedChange = { settings = settings.copy(writeIphoneExif = it) })
-                                    Text("Write Apple iPhone EXIF", fontSize = 13.sp)
+                                    Checkbox(checked = settings.writeRetroExif, onCheckedChange = { settings = settings.copy(writeRetroExif = it) })
+                                    Text("Write RetroCam EXIF Tag", fontSize = 13.sp)
                                 }
                                 TextButton(onClick = {
                                     val c = settings.camera
