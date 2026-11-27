@@ -37,7 +37,7 @@ import com.retrocam.app.export.MediaExporter
 import com.retrocam.app.gl.RetroPreviewSurfaceView
 import com.retrocam.app.model.AspectMode
 import com.retrocam.app.model.CameraEra
-import com.retrocam.app.model.InstagramFilter
+import com.retrocam.app.model.ColorFilter
 import com.retrocam.app.model.RetroSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -474,7 +474,7 @@ fun RetroCamScreen(
                                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    InstagramFilter.entries.forEach { flt ->
+                                    ColorFilter.entries.forEach { flt ->
                                         FilterChip(
                                             selected = settings.filter == flt,
                                             onClick = {

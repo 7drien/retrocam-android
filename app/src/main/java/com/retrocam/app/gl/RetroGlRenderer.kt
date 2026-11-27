@@ -6,7 +6,7 @@ import android.opengl.GLES11Ext
 import android.opengl.GLES30
 import android.opengl.GLUtils
 import com.retrocam.app.model.AspectMode
-import com.retrocam.app.model.InstagramFilter
+import com.retrocam.app.model.ColorFilter
 import com.retrocam.app.model.RetroSettings
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -76,7 +76,7 @@ void main() {
     // Aspect crop mapped around center
     vec2 centered = (vTexCoord - 0.5) * uCropScale + 0.5;
 
-    // Optional white Polaroid border
+    // Optional white classic border
     if (uWhiteBorder > 0.5) {
         vec2 edge = abs(vScreenUv - 0.5) * 2.0;
         if (edge.x > 0.94 || edge.y > 0.94) {
@@ -105,7 +105,7 @@ void main() {
         col.b = texture(uSourceTex, clamp(centered - offset, 0.0, 1.0)).b;
     }
 
-    // 2. Early Apple ISP micro-sharpen / softness
+    // 2. Early smartphone ISP micro-sharpen / softness
     if (abs(uSharpen) > 0.01) {
         vec3 n = texture(uSourceTex, clamp(centered + vec2(0.0, uTexelSize.y), 0.0, 1.0)).rgb;
         vec3 s = texture(uSourceTex, clamp(centered - vec2(0.0, uTexelSize.y), 0.0, 1.0)).rgb;
@@ -120,7 +120,7 @@ void main() {
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     col = clamp(mix(vec3(lum), col, uSaturation), 0.0, 1.0);
 
-    // 4. Fast 4-tap highlight bloom + iPhone 5 purple halation
+    // 4. Fast 4-tap highlight bloom + optional purple halation
     if (uBloomOpacity > 0.005) {
         vec2 d = uTexelSize * 4.5;
         vec3 b0 = texture(uSourceTex, clamp(centered + vec2(d.x, d.y), 0.0, 1.0)).rgb;
@@ -338,7 +338,7 @@ void main() {
         }
     }
 
-    private fun getOrLoadLutTexture(filter: InstagramFilter): Int {
+    private fun getOrLoadLutTexture(filter: ColorFilter): Int {
         lutCache[filter.key]?.let { return it }
         val bytes = context.assets.open("luts/${filter.key}.bin").use { it.readBytes() }
         val buf = ByteBuffer.allocateDirect(LUT_BYTES).apply {

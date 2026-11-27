@@ -78,7 +78,7 @@ enum class CameraEra(
     )
 }
 
-enum class InstagramFilter(
+enum class ColorFilter(
     val key: String,
     val displayName: String,
     val description: String,
@@ -108,7 +108,7 @@ enum class AspectMode(val key: String, val displayName: String) {
 
 data class RetroSettings(
     val camera: CameraEra = CameraEra.RETRO_2011,
-    val filter: InstagramFilter = InstagramFilter.NONE,
+    val filter: ColorFilter = ColorFilter.NONE,
     val filterIntensity: Float = 100f,
     val aspectMode: AspectMode = AspectMode.RATIO_4_3,
     val grainAmount: Float = 16f,
